@@ -18,7 +18,7 @@ public class SelectionManager : MonoBehaviour
     public GameObject unitMarker;
     public GameObject buildingMarker;
 
-    private Building selectedBuilding;
+    public Building selectedBuilding;
     private Camera cam;
 
     private void Awake()

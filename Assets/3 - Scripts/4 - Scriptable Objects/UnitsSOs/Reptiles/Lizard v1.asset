@@ -21,6 +21,7 @@ MonoBehaviour:
   costType: 3
   MaxHealth: 6
   Damage: 1
+  TrainingTime: 6
   AttackRange: 2
   AttackCooldown: 2
   MovementSpeed: 3

@@ -25,6 +25,7 @@ public class UnitSO : ScriptableObject
     [Header("Stats")]
     public int MaxHealth;
     public int Damage;
+    public float TrainingTime;
     public float AttackRange;
     public float AttackCooldown;
     public float MovementSpeed;

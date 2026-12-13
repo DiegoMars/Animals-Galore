@@ -1,5 +1,7 @@
 using UnityEngine.AI;
 using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
 
 public class Building : MonoBehaviour
 {
@@ -19,6 +21,13 @@ public class Building : MonoBehaviour
     public Transform SpawnPoint => spawnPoint;
     public Transform DestinationPoint => destinationPoint;
     private HealthBar healthBar;
+    
+    // Training Stuff
+    private readonly Queue<UnitSO> trainingQueue = new();
+    private bool isTraining;
+    private TrainingBar trainingBar;
+    private UnitSO currentUnit;
+    private float timeLeft;
 
     public void OnDestroy()
     {
@@ -43,6 +52,7 @@ public class Building : MonoBehaviour
     {
         UnitOSList = buidlingSO.UnitSOList;
         health = buidlingSO.MaxHealth;
+        trainingBar = GetComponentInChildren<TrainingBar>();
 
         healthBar = this.GetComponentInChildren<HealthBar>();
         if (healthBar != null)
@@ -81,13 +91,50 @@ public class Building : MonoBehaviour
         }
 
         ResourceManager.Instance.SubtractResource(Faction, unit.costType, unit.cost);
-        GameObject newUnit = Instantiate(
-            unit.prefab,
-            spawnPoint.position,
-            spawnPoint.rotation
-        );
-        newUnit.GetComponent<NavMeshAgent>().SetDestination(destinationPoint.position);
-        Debug.Log($"Created {newUnit.name} at {gameObject.name}");
+        trainingQueue.Enqueue(unit);
+        if (!isTraining)
+            StartCoroutine(TrainUnits());
+    }
+
+    private IEnumerator TrainUnits()
+    {
+        isTraining = true;
+        while (trainingQueue.Count > 0)
+        {
+            UnitSO unit = trainingQueue.Dequeue();
+            currentUnit = unit;
+
+            float timer = 0f;
+            while (timer < unit.TrainingTime)
+            {
+                timer += Time.deltaTime;
+                timeLeft = unit.TrainingTime - timer;
+                if (trainingBar != null)
+                    trainingBar.Show(timer/unit.TrainingTime);
+                yield return null;
+            }
+
+            GameObject newUnit = Instantiate(
+                unit.prefab,
+                spawnPoint.position,
+                spawnPoint.rotation
+            );
+            newUnit.GetComponent<NavMeshAgent>().SetDestination(destinationPoint.position);
+            Debug.Log($"Created {newUnit.name} at {gameObject.name}");
+        }
+        isTraining = false;
+        if (trainingBar != null)
+            trainingBar.Hide();
+    }
+
+    public string GetQueueText()
+    {
+        if (!isTraining)
+            return "";
+        string text = $"Training: {currentUnit.UnitName} ({Mathf.CeilToInt(timeLeft)}s)";
+        foreach (UnitSO unit in trainingQueue)
+            text += $"\n{unit.UnitName}";
+        return text;
     }
 
     internal void MoveDestination(Vector3 point)
