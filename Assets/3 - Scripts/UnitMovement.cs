@@ -16,6 +16,7 @@ public class UnitMovement : MonoBehaviour
     private Unit attackUnitTarget;
     private Building attackBuildingTarget;
     private float nextAttackTime;
+    private bool wasFighting;
 
     private void Start()
     {
@@ -81,6 +82,8 @@ public class UnitMovement : MonoBehaviour
     {
         if (attackUnitTarget == null && attackBuildingTarget == null)
         {
+            if (wasFighting)
+                FindNextTarget();
             return;
         }
 
@@ -128,11 +131,13 @@ public class UnitMovement : MonoBehaviour
         attackUnitTarget = null;
         attackBuildingTarget = null;
         nextAttackTime = 0f;
+        wasFighting = false;
     }
 
     private void SetAttackTarget(Unit target)
     {
         ClearAttackTarget();
+        wasFighting = true;
         attackUnitTarget = target;
         UpdateAttackIndicator();
 
@@ -141,6 +146,7 @@ public class UnitMovement : MonoBehaviour
     private void SetAttackTarget(Building target)
     {
         ClearAttackTarget();
+        wasFighting = true;
         attackBuildingTarget = target;
         UpdateAttackIndicator();
 
@@ -164,5 +170,13 @@ public class UnitMovement : MonoBehaviour
         {
             SetAttackIndicator(attackBuildingTarget.gameObject, Selected);
         }
+    }
+
+    private void FindNextTarget()
+    {
+        wasFighting = false;
+        Unit next = GetComponent<NPCController>().FindHostileUnit();
+        if (next != null)
+            SetAttackTarget(next);
     }
 }

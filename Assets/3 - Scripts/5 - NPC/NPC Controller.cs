@@ -176,7 +176,7 @@ public class NPCController : MonoBehaviour
         }
     }
 
-    private Unit FindHostileUnit()
+    internal Unit FindHostileUnit()
     {
         Collider[] nearbyColliders = Physics.OverlapSphere(
             unit.transform.position,
