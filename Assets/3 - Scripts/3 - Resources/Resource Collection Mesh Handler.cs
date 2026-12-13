@@ -36,7 +36,12 @@ public class ResourceCollectionMeshHandler : MonoBehaviour
                 }
                 else
                 {
-                    harvestor.Harvesting = false;
+                    ResourceProducer next = harvestor.GetComponent<NPCController>()
+                        .FindClosestDiscoveredResource(harvestor.ResourceTarget.ResourceType);
+                    if (next != null)
+                        harvestor.StartCollection(next);
+                    else
+                        harvestor.Harvesting = false;
                 }
             }
             else

@@ -216,7 +216,7 @@ public class NPCController : MonoBehaviour
         return closestUnit;
     }
 
-    private ResourceProducer FindClosestDiscoveredResource()
+    internal ResourceProducer FindClosestDiscoveredResource(ResourceManager.ResourceTypes type = ResourceManager.ResourceTypes.ALL)
     {
         List<GameObject> DiscoveredResources
             = ResourceManager.Instance.GetFactionDiscoveredResourcesList(unit.Faction);
@@ -228,6 +228,8 @@ public class NPCController : MonoBehaviour
         {
             ResourceProducer resource = resourceObject.GetComponentInParent<ResourceProducer>();
             if (resource == null || resource.presentResourcesList.Count == 0)
+                continue;
+            if (type != ResourceManager.ResourceTypes.ALL && resource.ResourceType != type)
                 continue;
             Vector3 direction = resource.transform.position - unit.transform.position;
             float distanceSq = direction.sqrMagnitude;
