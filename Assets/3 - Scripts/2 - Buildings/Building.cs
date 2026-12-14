@@ -119,6 +119,7 @@ public class Building : MonoBehaviour
                 spawnPoint.position,
                 spawnPoint.rotation
             );
+            SoundManager.Instance.Play(SoundManager.Instance.UnitCreated, transform.position, 0.5f);
             newUnit.GetComponent<NavMeshAgent>().SetDestination(destinationPoint.position);
             Debug.Log($"Created {newUnit.name} at {gameObject.name}");
         }
@@ -145,6 +146,7 @@ public class Building : MonoBehaviour
     internal void CollectResource(ResourceManager.ResourceTypes resource)
     {
         Debug.Log($"[Building] Collected {resource}");
+        SoundManager.Instance.Play(SoundManager.Instance.Deposit, transform.position, 0.5f);
         ResourceManager.Instance.AddResource(Faction, resource, 10);
         TriggerCollection();
     }

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 349b51f5732799c498d15dc189010809
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - Attack: {fileID: 8300000, guid: 7054e0005a1efb64f82dcf81040c8c35, type: 3}
+  - Death: {fileID: 8300000, guid: f6db076d91ff50140b09b52f801b5b67, type: 3}
+  - UnitCreated: {fileID: 8300000, guid: afb43bdca168f354eab5610aa7a71911, type: 3}
+  - Harvest: {fileID: 8300000, guid: 64749e1d02b0bbf4689e17ddeee21820, type: 3}
+  - Deposit: {fileID: 8300000, guid: d620a551eb0813d4c983d7bbf11dd7ee, type: 3}
+  - BuildingPlaced: {fileID: 8300000, guid: b38ee043cdae5be42b7b79feb4af15fc, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

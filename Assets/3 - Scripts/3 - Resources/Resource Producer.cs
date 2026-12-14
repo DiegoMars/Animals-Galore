@@ -38,6 +38,7 @@ public class ResourceProducer : MonoBehaviour
             presentResourcesList.RemoveAt(0);
             consumedResourcesList.Add(resourceGameObject);
             resourceGameObject.GetComponent<Resource>().TriggerCollection();
+            SoundManager.Instance.Play(SoundManager.Instance.Harvest, transform.position, 0.5f);
             return true;
         }
         else

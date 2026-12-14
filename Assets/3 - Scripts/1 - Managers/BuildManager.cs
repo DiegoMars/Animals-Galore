@@ -181,6 +181,7 @@ public class BuildManager : MonoBehaviour
                                               FollowObject.transform.position,
                                               FollowObject.transform.rotation)
                                               .GetComponentInParent<Building>();
+        SoundManager.Instance.Play(SoundManager.Instance.BuildingPlaced, placedBuilding.transform.position, 0.5f);
         placedBuilding.Initialize(playerFaction);
         NavMeshObstacle obstacle =
             placedBuilding.transform

@@ -93,6 +93,7 @@ public class Unit : MonoBehaviour
         if (Target == null)
             return;
         attackAnimator.SetTrigger("Attacking");
+        SoundManager.Instance.Play(SoundManager.Instance.Attack, transform.position, 0.2f);
         Target.TakeDamage(unitInfo.Damage);
     }
 
@@ -101,6 +102,7 @@ public class Unit : MonoBehaviour
         if (Target == null)
             return;
         attackAnimator.SetTrigger("Attacking");
+        SoundManager.Instance.Play(SoundManager.Instance.Attack, transform.position, 0.2f);
         Target.TakeDamage(unitInfo.Damage);
     }
 
@@ -113,6 +115,7 @@ public class Unit : MonoBehaviour
         }
         if (CurrentHealth <= 0)
         {
+            SoundManager.Instance.Play(SoundManager.Instance.Death, transform.position, 0.6f);
             Destroy(gameObject);
         }
     }
