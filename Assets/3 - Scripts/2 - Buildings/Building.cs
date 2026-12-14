@@ -17,6 +17,8 @@ public class Building : MonoBehaviour
     public ResourceManager.ResourceTypes CollectionType;
     private UnitSO[] UnitOSList;
 
+    public bool EndsGameWhenDestroyed;
+
     public bool showMenu;
     public Transform SpawnPoint => spawnPoint;
     public Transform DestinationPoint => destinationPoint;
@@ -165,6 +167,8 @@ public class Building : MonoBehaviour
         }
         if (health <= 0)
         {
+            if (EndsGameWhenDestroyed)
+                GameFlow.Instance.Win();
             Destroy(gameObject);
         }
     }

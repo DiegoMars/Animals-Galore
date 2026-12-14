@@ -78,6 +78,10 @@ public class Unit : MonoBehaviour
 
     internal void DepositResource()
     {
+        if (Collector == null)
+            Collector = BuildManager.Instance.FindNearestCollector(Faction, transform.position, CarryingResource);
+        if (Collector == null)
+            return;
         UnitMover.agent.SetDestination(Collector.transform.position);
         Debug.Log("[Unit] Depositing resource");
     }
